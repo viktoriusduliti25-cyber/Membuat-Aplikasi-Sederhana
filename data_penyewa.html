@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Penyewa</title>
+</head>
+<body>
+    <h1>Data Penyewa Kost</h1>
+    <a href="/dashboard">← Kembali ke Dashboard</a>
+    <hr>
+    <h3>Tambah Penyewa Baru</h3>
+<form method="POST">
+    <label>Nama:</label>
+    <input type="text" name="nama" required>
+
+    <label>No HP:</label>
+    <input type="text" name="no_hp" required>
+
+    <label>Tanggal Masuk:</label>
+    <input type="date" name="tanggal_masuk" required>
+
+    <label>Pilih Kamar:</label>
+    <select name="kamar_id" required>
+    {% for kamar in kamar_kosong %}
+    <option value="{{ kamar.id }}">{{ kamar.no_kamar }} - Rp{{ kamar.harga }}</option> <!-- TAMBAHIN no_kamar -->
+    {% endfor %}
+</select>
+
+    <button type="submit">Simpan</button>
+</form>
+   
+    <hr>
+<h3>Riwayat Pembayaran</h3>
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Nama</th><th>Kamar</th><th>Bulan</th><th>Tahun</th><th>Total</th><th>Dibayar</th><th>Sisa</th><th>Status</th><th>Tanggal Bayar</th><th>Aksi</th>
+    </tr>
+    {% for pb in pembayaran %}
+    <tr>
+        <td>{{ pb.penyewa.nama }}</td>
+        <td>{{ pb.penyewa.kamar.nomor }}</td>
+        <td>{{ pb.bulan }}</td>
+        <td>{{ pb.tahun }}</td>
+        <td>Rp {{ "{:,}".format(pb.total_tagihan) }}</td>
+        <td>Rp {{ "{:,}".format(pb.jumlah) }}</td>
+        <td>Rp {{ "{:,}".format(pb.total_tagihan - pb.jumlah) }}</td>
+        <td>{{ pb.status }}</td>
+        <td>{{ pb.tanggal_bayar }}</td>
+        <td>
+            <a href="/edit_pembayaran/{{ pb.id }}">Edit</a> | 
+            <a href="/hapus_pembayaran/{{ pb.id }}" onclick="return confirm('Yakin mau hapus?')">Hapus</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</body>
+</html>

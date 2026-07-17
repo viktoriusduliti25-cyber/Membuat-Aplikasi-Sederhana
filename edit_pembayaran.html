@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Pembayaran</title>
+</head>
+<body>
+    <h2>Edit Data Pembayaran</h2>
+    <form method="POST">
+        <label>Penyewa:</label>
+        <select name="id_penyewa">
+            {% for p in penyewa %}
+            <option value="{{p.id}}" {% if p.id == pembayaran.id_penyewa %}selected{% endif %}>{{p.nama}}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <label>Bulan:</label>
+        <input type="text" name="bulan" value="{{pembayaran.bulan}}"><br><br>
+
+        <label>Jumlah:</label>
+        <input type="number" name="jumlah" value="{{pembayaran.jumlah}}"><br><br>
+
+        <label>Status:</label>
+        <select name="status">
+            <option value="Lunas" {% if pembayaran.status == 'Lunas' %}selected{% endif %}>Lunas</option>
+            <option value="Belum Lunas" {% if pembayaran.status == 'Belum Lunas' %}selected{% endif %}>Belum Lunas</option>
+        </select><br><br>
+
+        <button type="submit">Simpan</button>
+        <a href="{{url_for('data_pembayaran')}}">Batal</a>
+    </form>
+</body>
+</html>
